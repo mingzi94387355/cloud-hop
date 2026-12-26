@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <title>云端蹦蹦蛋 · 按住蓄力，一跳上云</title>
+    <meta
+      name="description"
+      content="《云端蹦蹦蛋》是一款原创 Three.js 蓄力跳跃小游戏：按住让蛋仔压扁蓄力，松手跳到下一座云岛，落点虚线看得见，踩中圆心触发完美落地。从晨光云海、蜜桃晚霞一路跳到极光星夜，打开链接立即试玩。"
+    />
+    <meta property="og:title" content="云端蹦蹦蛋 · 差 0.1 秒？按住蓄力，再跳一次就完美" />
+    <meta
+      property="og:description"
+      content="原创 Three.js 蓄力跳跃小游戏：按住蓄力、松手起跳，落点提前看得见。踩中圆心算完美，风景每四跳换一片天。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#c9ceff" />
+    <link rel="icon" type="image/svg+xml" href="./favicon-cloud.svg" />
+    <script type="module" crossorigin src="./assets/cloud-BMpIQgm2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/cloud-DF0ez3xb.css">
+  </head>
+  <body class="play-page cloud-page">
+    <div class="play-layout">
+      <aside class="desktop-rail" aria-label="云端蹦蹦蛋 玩法介绍">
+        <span class="rail-kicker">Cloud Hop · 独立可玩原型</span>
+        <h1 class="rail-title">云端<br />蹦蹦蛋</h1>
+        <p class="rail-copy">按住把蛋仔压得扁扁的，松手“噗”地弹向下一座云岛。踩中圆心才算完美——差一点最让人想再来。</p>
+        <ol class="rail-steps">
+          <li class="rail-step"><span class="rail-step__num">1</span><span>按住屏幕 / <b>空格</b> 蓄力，蛋仔会越压越扁</span></li>
+          <li class="rail-step"><span class="rail-step__num">2</span><span>白色虚线就是落点轨迹，圆环变红代表会掉下去</span></li>
+          <li class="rail-step"><span class="rail-step__num">3</span><span>踩中平台圆心触发「完美」连击；每 4 跳换一片天</span></li>
+        </ol>
+        <span class="rail-sticker">按住蓄力 · 松手起跳 ✦</span>
+        <p class="rail-meta">单局约 40 秒起 · 可以一直跳 · 手机 / 电脑都能玩</p>
+      </aside>
+
+      <main class="play-stage" id="stage">
+        <div class="sky-bg" id="sky-bg" data-theme="0" data-ready="false" aria-hidden="true">
+          <div class="sky-layer sky-layer--dawn"></div>
+          <div class="sky-layer sky-layer--sunset"></div>
+          <div class="sky-layer sky-layer--night"></div>
+          <div class="sky-stars" id="sky-stars"></div>
+        </div>
+        <canvas
+          id="game-canvas"
+          class="game-canvas"
+          tabindex="0"
+          role="application"
+          aria-label="云端蹦蹦蛋：按住屏幕或空格蓄力，松手起跳。虚线显示落点，跳到下一座云岛并踩中圆心可获得完美连击。"
+        ></canvas>
+        <div class="float-layer" id="float-layer" aria-hidden="true"></div>
+
+        <div class="stage-ui">
+          <div class="ui-top">
+            <div class="brand-chip brand-chip--label" aria-label="云端蹦蹦蛋 独立试玩版">
+              <span class="brand-chip__logo brand-chip__logo--cloud" aria-hidden="true">跳</span>
+              <span class="brand-chip__name">CLOUD HOP</span>
+              <span class="brand-chip__tag">独立试玩版</span>
+            </div>
+            <div class="ui-actions">
+              <button class="round-btn" id="mute-btn" type="button" aria-label="关闭声音"></button>
+            </div>
+          </div>
+
+          <div class="hop-hud">
+            <div class="hop-score" aria-live="polite">
+              <span class="hop-score__label">本次得分</span>
+              <div class="hop-score__row">
+                <strong id="score">0</strong>
+                <span class="hop-score__best">最高 <b id="best">0</b></span>
+              </div>
+            </div>
+            <div class="hop-hud__right">
+              <div class="world-chip" id="world-chip">
+                <i class="world-chip__orb" aria-hidden="true"></i>
+                <span id="world-name">晨光云海</span>
+                <span class="world-chip__num" id="world-num">01/03</span>
+              </div>
+              <div class="hop-count"><span>第</span><b id="jump-count">1</b><span>跳</span></div>
+            </div>
+          </div>
+
+          <div class="streak-badge" id="streak-badge" aria-hidden="true">
+            <span>完美连击</span>
+            <b>×<span id="streak-val">2</span></b>
+          </div>
+
+          <div class="theme-toast" id="theme-toast" aria-hidden="true">
+            <small>新场景 · 继续跳</small>
+            <strong id="theme-toast-name">蜜桃晚霞</strong>
+          </div>
+
+          <div class="judge-pop" id="judge-pop" aria-hidden="true">
+            <strong id="judge-title">完美！</strong>
+            <span id="judge-sub">+30</span>
+          </div>
+
+          <div class="ui-spacer"></div>
+
+          <div class="hint-pill hop-hint" id="hop-hint">
+            <span>按住蓄力</span>
+            <span class="hint-sep" aria-hidden="true">·</span>
+            <span>松手起跳</span>
+            <span class="hop-hint__key"><span class="kbd">空格</span>也可以</span>
+          </div>
+        </div>
+
+        <div class="charge-panel" id="charge-panel" aria-hidden="true">
+          <div class="charge-panel__head">
+            <span>蓄力中… 松手起跳！</span>
+            <b id="charge-pct">0%</b>
+          </div>
+          <div class="charge-panel__bar">
+            <i id="charge-fill"></i>
+          </div>
+        </div>
+
+        <button class="demo-banner" id="demo-banner" type="button">
+          <span class="demo-banner__dot" aria-hidden="true"></span>
+          演示中 · 点击画面接管
+        </button>
+
+        <div class="overlay" id="overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+          <div class="overlay-card cloud-overlay-card">
+            <span class="overlay__eyebrow" id="ov-eyebrow">本轮结束</span>
+            <h2 class="overlay__title" id="ov-title">差一点就完美！</h2>
+            <p class="overlay__copy" id="ov-copy">蓄力再久一点，下一跳就能落到对面。</p>
+            <div class="overlay__score"><span id="ov-score">0</span><small>分</small></div>
+            <div class="overlay__meta">
+              <span>最高分 <b id="ov-best">0</b></span>
+              <span>最远 <b id="ov-hops">0</b> 跳</span>
+              <span>最高连击 <b id="ov-combo">×1</b></span>
+              <span>完美 <b id="ov-perfect">0</b> 次</span>
+            </div>
+            <span class="overlay__stamp" id="ov-stamp">按住蓄力 · 松手起跳</span>
+            <div class="overlay__actions">
+              <button class="btn btn--butter btn--wide" id="retry-btn" type="button">再跳一次 <span class="btn__arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div class="overlay__tertiary">
+              <a href="./?demo=1">看自动演示</a>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="desktop-rail" aria-label="云端蹦蹦蛋 买量切片提示">
+        <span class="rail-kicker">剪辑台 · 10s Script</span>
+        <h2 class="rail-title" style="font-size: clamp(30px, 3vw, 44px)">蓄力三秒，<br />心跳漏一拍。</h2>
+        <p class="rail-copy">把“蓄力 → 飞出去 → 完美落地”剪成一个完整回合，就已经是一条能看懂的实机短片。</p>
+        <ol class="rail-steps">
+          <li class="rail-step"><span class="rail-step__num">0–2s</span><span>按住，蛋仔一点点压扁；落点虚线实时伸长</span></li>
+          <li class="rail-step"><span class="rail-step__num">2–5s</span><span>松手，翻个跟头；圆环变绿 → 弹出「完美！」</span></li>
+          <li class="rail-step"><span class="rail-step__num">收尾</span><span>镜头滑进晚霞，再留半句：“差 0.1 秒？”</span></li>
+        </ol>
+        <div class="rail-cta">
+          <a class="btn btn--ink btn--sm" href="./?demo=1" target="_blank" rel="noopener">▶ 打开自动演示</a>
+        </div>
+        <p class="rail-meta">链接后加 ?demo=1 自动试玩；点一下画面即可接管。</p>
+        <div class="rail-palette" aria-hidden="true">
+          <i style="background:#a9dcff"></i><i style="background:#ffb7ca"></i><i style="background:#ffb16f"></i><i style="background:#b69dff"></i><i style="background:#68e1d1"></i><i style="background:#1c1a33"></i>
+        </div>
+      </aside>
+    </div>
+
+    <div class="rotate-hint" role="status">
+      <div class="rotate-hint__card">
+        <span class="rotate-hint__icon" aria-hidden="true">📱</span>
+        <h2 class="rotate-hint__title">竖过来，云岛才看得清</h2>
+        <p class="rotate-hint__copy">把手机转成竖屏，马上就能继续跳。</p>
+      </div>
+    </div>
+
+  </body>
+</html>
