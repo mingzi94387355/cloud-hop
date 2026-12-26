@@ -16,8 +16,8 @@
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#c9ceff" />
     <link rel="icon" type="image/svg+xml" href="./favicon-cloud.svg" />
-    <script type="module" crossorigin src="./assets/cloud-BMpIQgm2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/cloud-DF0ez3xb.css">
+    <script type="module" crossorigin src="./assets/cloud-rXsuJpZP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/cloud-DzcbNkCW.css">
   </head>
   <body class="play-page cloud-page">
     <div class="play-layout">
@@ -27,7 +27,7 @@
         <p class="rail-copy">按住把蛋仔压得扁扁的，松手“噗”地弹向下一座云岛。踩中圆心才算完美——差一点最让人想再来。</p>
         <ol class="rail-steps">
           <li class="rail-step"><span class="rail-step__num">1</span><span>按住屏幕 / <b>空格</b> 蓄力，蛋仔会越压越扁</span></li>
-          <li class="rail-step"><span class="rail-step__num">2</span><span>白色虚线就是落点轨迹，圆环变红代表会掉下去</span></li>
+          <li class="rail-step"><span class="rail-step__num">2</span><span>云岛会上下浮动；白色虚线随浮台实时预判落点，右上角可开关引导线</span></li>
           <li class="rail-step"><span class="rail-step__num">3</span><span>踩中平台圆心触发「完美」连击；每 4 跳换一片天</span></li>
         </ol>
         <span class="rail-sticker">按住蓄力 · 松手起跳 ✦</span>
@@ -46,7 +46,7 @@
           class="game-canvas"
           tabindex="0"
           role="application"
-          aria-label="云端蹦蹦蛋：按住屏幕或空格蓄力，松手起跳。虚线显示落点，跳到下一座云岛并踩中圆心可获得完美连击。"
+          aria-label="云端蹦蹦蛋：按住屏幕或空格蓄力，松手起跳。云岛会上下浮动，虚线实时显示落点；右上角按钮可开关引导线。跳到下一座云岛并踩中圆心可获得完美连击。"
         ></canvas>
         <div class="float-layer" id="float-layer" aria-hidden="true"></div>
 
@@ -58,6 +58,14 @@
               <span class="brand-chip__tag">独立试玩版</span>
             </div>
             <div class="ui-actions">
+              <button class="guide-btn is-on" id="guide-btn" type="button" aria-label="关闭落点引导线（快捷键 G）" aria-pressed="true" title="引导线开关（G）">
+                <svg class="guide-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3.2 18.4C6.3 9.2 16.2 6.3 20.2 15.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="0.5 3.5" />
+                  <circle cx="20.4" cy="17" r="2.1" fill="currentColor" />
+                </svg>
+                <span class="guide-btn__label">引导线</span>
+                <span class="guide-btn__state" id="guide-state">开</span>
+              </button>
               <button class="round-btn" id="mute-btn" type="button" aria-label="关闭声音"></button>
             </div>
           </div>
