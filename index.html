@@ -6,18 +6,18 @@
     <title>云端蹦蹦蛋 · 按住蓄力，一跳上云</title>
     <meta
       name="description"
-      content="《云端蹦蹦蛋》是一款原创 Three.js 蓄力跳跃小游戏：按住让蛋仔压扁蓄力，松手跳到下一座云岛，落点虚线看得见，踩中圆心触发完美落地。从晨光云海、蜜桃晚霞一路跳到极光星夜，打开链接立即试玩。"
+      content="《云端蹦蹦蛋》是一款 Three.js 蓄力跳跃小游戏：按住让蛋仔压扁蓄力，松手跳到下一座云岛，落点虚线看得见。越往后风级越高，会遇上落地后限时坍塌的裂裂云、近侧有尖刺的刺刺云，还有吉星翻倍、阵风和顺风等随机天气。从晨光云海、蜜桃晚霞一路跳到极光星夜，打开链接立即试玩。"
     />
     <meta property="og:title" content="云端蹦蹦蛋 · 差 0.1 秒？按住蓄力，再跳一次就完美" />
     <meta
       property="og:description"
-      content="原创 Three.js 蓄力跳跃小游戏：按住蓄力、松手起跳，落点提前看得见。踩中圆心算完美，风景每四跳换一片天。"
+      content="Three.js 蓄力跳跃小游戏：按住蓄力、松手起跳，落点提前看得见。踩中圆心算完美；越往后越险，裂裂云、刺刺云与随机天气等着你。"
     />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#c9ceff" />
     <link rel="icon" type="image/svg+xml" href="./favicon-cloud.svg" />
-    <script type="module" crossorigin src="./assets/cloud-m-tLADF-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/cloud-DzcbNkCW.css">
+    <script type="module" crossorigin src="./assets/cloud-ho2WSjTM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/cloud-Btex4w1p.css">
   </head>
   <body class="play-page cloud-page">
     <div class="play-layout">
@@ -28,7 +28,7 @@
         <ol class="rail-steps">
           <li class="rail-step"><span class="rail-step__num">1</span><span>按住屏幕 / <b>空格</b> 蓄力，蛋仔会越压越扁</span></li>
           <li class="rail-step"><span class="rail-step__num">2</span><span>云岛会上下浮动；白色虚线随浮台实时预判落点，右上角可开关引导线</span></li>
-          <li class="rail-step"><span class="rail-step__num">3</span><span>踩中平台圆心触发「完美」连击；每 4 跳换一片天</span></li>
+          <li class="rail-step"><span class="rail-step__num">3</span><span>踩中圆心触发「完美」连击；越往后风级越高，裂裂云、刺刺云和随机天气轮番上阵</span></li>
         </ol>
         <span class="rail-sticker">按住蓄力 · 松手起跳 ✦</span>
         <p class="rail-meta">单局约 40 秒起 · 可以一直跳 · 手机 / 电脑都能玩</p>
@@ -46,7 +46,7 @@
           class="game-canvas"
           tabindex="0"
           role="application"
-          aria-label="云端蹦蹦蛋：按住屏幕或空格蓄力，松手起跳。云岛会上下浮动，虚线实时显示落点；右上角按钮可开关引导线。跳到下一座云岛并踩中圆心可获得完美连击。"
+          aria-label="云端蹦蹦蛋：按住屏幕或空格蓄力，松手起跳。云岛会上下浮动，虚线实时显示落点；右上角按钮可开关引导线。越往后的风级越高，会出现落脚后限时坍塌的裂裂云、近侧带尖刺的刺刺云，以及吉星、阵风、顺风等随机天气。"
         ></canvas>
         <div class="float-layer" id="float-layer" aria-hidden="true"></div>
 
@@ -85,6 +85,10 @@
                 <span class="world-chip__num" id="world-num">01/03</span>
               </div>
               <div class="hop-count"><span>第</span><b id="jump-count">1</b><span>跳</span></div>
+              <div class="wind-chip" id="wind-chip" data-tier="0" role="status" aria-label="当前风级 1：软绵微风">
+                <span class="wind-chip__pips" id="wind-pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="wind-chip__name" id="wind-name">微风</span>
+              </div>
             </div>
           </div>
 
@@ -93,8 +97,8 @@
             <b>×<span id="streak-val">2</span></b>
           </div>
 
-          <div class="theme-toast" id="theme-toast" aria-hidden="true">
-            <small>新场景 · 继续跳</small>
+          <div class="theme-toast" id="theme-toast" data-tone="theme" aria-hidden="true">
+            <small id="theme-toast-kicker">新场景 · 继续跳</small>
             <strong id="theme-toast-name">蜜桃晚霞</strong>
           </div>
 
@@ -115,7 +119,7 @@
 
         <div class="charge-panel" id="charge-panel" aria-hidden="true">
           <div class="charge-panel__head">
-            <span>蓄力中… 松手起跳！</span>
+            <span id="charge-tip">蓄力中… 松手起跳！</span>
             <b id="charge-pct">0%</b>
           </div>
           <div class="charge-panel__bar">
